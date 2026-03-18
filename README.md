@@ -48,4 +48,4 @@ The system ensures **data integrity and reliability** by implementing strict val
 
 --------
 
-Special thanks to CampusX for their excellent FastAPI course, which provided clear, practical guidance and played a key role in building this project.
+Special thanks to @campusx-official for their excellent FastAPI course, which provided clear, practical guidance and played a key role in building this project.
