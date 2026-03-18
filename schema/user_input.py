@@ -8,7 +8,7 @@ class UserInput(BaseModel):
     age: Annotated[int , Field(..., gt=0 , lt=120 , description="Age of the user")]
     weight: Annotated[float, Field(... , gt=0 , description="Weight of the user")]
     height: Annotated[float , Field(... , gt=0 , lt=2.5 , description="Height of the user")]
-    income_lpa = Annotated[float , Field(... , gt=0 , description="Enter the income in lakhs per annum")]
+    income_lpa : Annotated[float , Field(... , gt=0 , description="Enter the income in lakhs per annum")]
     smoker: Annotated[bool , Field(... , description="Is the user a smoker")]
     city: Annotated[str , Field(... , description="The city of the user belongs to")]
     occupation: Annotated[Literal['retired', 'freelancer', 'student', 'government_job','business_owner', 'unemployed', 'private_job'], Field(... , description='Occupation of the user')]
@@ -28,11 +28,11 @@ class UserInput(BaseModel):
     @property
     def lifestyle_risk(self) -> str:
         if self.smoker and self.bmi>30:
-            return "High"
+            return "high"
         elif self.smoker and self.bmi>27:
-            return "Medium"
+            return "medium"
         else:
-            return "Low"
+            return "low"
         
     @computed_field
     @property
@@ -48,10 +48,10 @@ class UserInput(BaseModel):
     @property
     def age_group(self) -> str:
         if self.age<25:
-            return "Young"
+            return "young"
         elif self.age<45:
-            return "Adult"
+            return "adult"
         elif self.age<60:
-            return "Middle Aged"
+            return "middle aged"
         else:
-            return "Senior"
+            return "senior"
